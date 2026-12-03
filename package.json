@@ -1,6 +1,6 @@
 {
   "name": "bdev-sql-nplus1-sniffer",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "An AI agent skill that scans application logic to locate N+1 query bottlenecks inside loops.",
   "main": "dist/index.js",
   "type": "module",

@@ -2,7 +2,7 @@
 
 🌐 **English** | [Español](README.es.md)
 
-![Version](https://img.shields.io/badge/Version-0.0.2-informational)
+![Version](https://img.shields.io/badge/Version-0.0.3-informational)
 ![Skills](https://img.shields.io/badge/OpenCode-Skills-blue)
 
 An AI agent skill that scans application logic to locate N+1 query bottlenecks inside loops.
@@ -47,6 +47,11 @@ bdev-sql-nplus1-sniffer ./src --json
 ```bash
 npm test
 ```
+
+## Guardrails & Verification
+- **Out of scope**: Raw SQL queries, runtime query analysis, GraphQL DataLoader
+- **Scope**: Only `.php`, `.ts`, `.js`, `.py`, `.rb` files, max 1MB per file
+- **Verification**: Run `npm test && npm run build`
 
 ## Contributing
 

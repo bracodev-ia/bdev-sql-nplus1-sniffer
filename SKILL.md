@@ -2,6 +2,7 @@
 name: bdev-sql-nplus1-sniffer
 description: Identify N+1 database query patterns inside loops and missing eager-loading directives across PHP, Node.js, Python, and Ruby frameworks. Use when detecting slow database queries, auditing ORM performance, reviewing data access patterns, or optimizing N+1 bottlenecks.
 categories: [performance, database, code-quality]
+version: "0.0.3"
 ---
 
 # SQL N+1 Sniffer
@@ -173,6 +174,26 @@ Inspect data access layers, ORM models, and controllers to catch queries execute
 Run evals to verify detection accuracy:
 ```bash
 npm test
+```
+
+## Guardrails
+- **Out of scope**: Raw SQL queries executed directly via `query()` or `raw()`
+- **Out of scope**: Runtime query analysis or database monitoring
+- **Out of scope**: GraphQL DataLoader patterns (handled by different tools)
+- **Scope boundary**: Only analyzes `.php`, `.ts`, `.js`, `.py`, `.rb` files
+- **Scope boundary**: Maximum file size 1MB, directory max 1000 files
+
+## Verification
+Detection is successful when:
+1. Framework is correctly identified from code patterns
+2. N+1 pattern detected inside iteration constructs
+3. Suggested fix uses correct eager loading syntax for the framework
+4. Exit code 0 when no patterns found, 1 when patterns detected
+
+Run verification:
+```bash
+npm test
+npm run build
 ```
 
 ## Limitations
