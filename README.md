@@ -1,4 +1,4 @@
-# bdev-sql-nplus1-sniffer
+# SQL N+1 Sniffer
 
 An AI agent skill that scans application logic to locate N+1 query bottlenecks inside loops.
 
