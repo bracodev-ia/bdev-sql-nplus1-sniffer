@@ -1,0 +1,50 @@
+[
+  {
+    "id": "eval-laravel-nplus1",
+    "prompt": "Analyze this Laravel controller and identify N+1 query patterns:\n\n```php\n$users = User::all();\nforeach ($users as $user) {\n    echo $user->profile->email;\n}\n```",
+    "should_trigger": true,
+    "assertions": [
+      {
+        "type": "pattern_detected",
+        "framework": "laravel",
+        "pattern_type": "lazy-relation"
+      },
+      {
+        "type": "suggestion_provided",
+        "contains": ["with(", "load("]
+      }
+    ]
+  },
+  {
+    "id": "eval-prisma-nplus1",
+    "prompt": "Find the N+1 issue in this Prisma code:\n\n```typescript\nconst users = await prisma.user.findMany();\nfor (const user of users) {\n  const profile = await prisma.profile.findUnique({\n    where: { userId: user.id }\n  });\n}\n```",
+    "should_trigger": true,
+    "assertions": [
+      {
+        "type": "pattern_detected",
+        "framework": "express-prisma",
+        "pattern_type": "n+1-query"
+      },
+      {
+        "type": "suggestion_provided",
+        "contains": ["include"]
+      }
+    ]
+  },
+  {
+    "id": "eval-django-nplus1",
+    "prompt": "Detect N+1 in this Django code:\n\n```python\nproducts = Product.objects.all()\nfor product in products:\n    print(product.category.name)\n```",
+    "should_trigger": true,
+    "assertions": [
+      {
+        "type": "pattern_detected",
+        "framework": "django",
+        "pattern_type": "lazy-relation"
+      },
+      {
+        "type": "suggestion_provided",
+        "contains": ["select_related", "prefetch_related"]
+      }
+    ]
+  }
+]

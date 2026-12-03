@@ -1,6 +1,7 @@
 ---
 name: bdev-sql-nplus1-sniffer
-description: Identify N+1 database query patterns inside loops and missing eager-loading directives across PHP, Node.js, Python, and Ruby frameworks.
+description: Identify N+1 database query patterns inside loops and missing eager-loading directives across PHP, Node.js, Python, and Ruby frameworks. Use when detecting slow database queries, auditing ORM performance, reviewing data access patterns, or optimizing N+1 bottlenecks.
+categories: [performance, database, code-quality]
 ---
 
 # SQL N+1 Sniffer
@@ -62,8 +63,8 @@ Inspect data access layers, ORM models, and controllers to catch queries execute
   // ❌ N+1
   const users = await prisma.user.findMany();
   for (const user of users) {
-      const profile = await prisma.profile.findUnique({ 
-          where: { userId: user.id } 
+      const profile = await prisma.profile.findUnique({
+          where: { userId: user.id }
       }); // query por cada iteración
   }
   ```
@@ -167,3 +168,14 @@ Inspect data access layers, ORM models, and controllers to catch queries execute
    - **Python/SQLAlchemy**: `joinedload()`, `selectinload()`
    - **Ruby/Rails**: `includes`, `eager_load`, `preload`
 5. Provide a before-and-after code diff for each detected hotspot.
+
+## Evaluation
+Run evals to verify detection accuracy:
+```bash
+npm test
+```
+
+## Limitations
+- Does not detect N+1 in raw SQL queries
+- Does not analyze runtime query execution
+- Limited to static code pattern detection
