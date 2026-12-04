@@ -1,9 +1,13 @@
-# SQL N+1 Sniffer
+![splash](splash.webp)
+
+<p align="center">
 
 🌐 [English](README.md) | **Español**
 
 ![Versión](https://img.shields.io/badge/Versión-0.0.3-informational)
 ![Skills](https://img.shields.io/badge/OpenCode-Skills-blue)
+
+</p>
 
 Skill para agentes de IA que analiza la lógica de la aplicación para localizar cuellos de botella de consultas N+1 en bucles.
 

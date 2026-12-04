@@ -1,9 +1,13 @@
-# SQL N+1 Sniffer
+![splash](splash.webp)
+
+<p align="center">
 
 🌐 **English** | [Español](README.es.md)
 
 ![Version](https://img.shields.io/badge/Version-0.0.3-informational)
 ![Skills](https://img.shields.io/badge/OpenCode-Skills-blue)
+
+</p>
 
 An AI agent skill that scans application logic to locate N+1 query bottlenecks inside loops.
 
