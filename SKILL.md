@@ -1,8 +1,10 @@
 ---
 name: bdev-sql-nplus1-sniffer
-description: Identify N+1 database query patterns inside loops and missing eager-loading directives across PHP, Node.js, Python, and Ruby frameworks. Use when detecting slow database queries, auditing ORM performance, reviewing data access patterns, or optimizing N+1 bottlenecks.
-categories: [performance, database, code-quality]
-version: "0.0.3"
+description: Identifies N+1 database query patterns inside loops and missing eager-loading directives across PHP, Node.js, Python, and Ruby frameworks. Use when detecting slow database queries, auditing ORM performance, reviewing data access patterns, or optimizing N+1 bottlenecks.
+metadata:
+  version: "0.0.3"
+  categories: [performance, database, code-quality]
+  risk: safe
 ---
 
 # SQL N+1 Sniffer
@@ -170,11 +172,12 @@ Inspect data access layers, ORM models, and controllers to catch queries execute
    - **Ruby/Rails**: `includes`, `eager_load`, `preload`
 5. Provide a before-and-after code diff for each detected hotspot.
 
-## Evaluation
-Run evals to verify detection accuracy:
-```bash
-npm test
-```
+## Edge Cases
+
+- **Nested loops**: Handle multiple loop levels causing cascade queries
+- **Conditional lazy loading**: Detect queries inside if blocks within loops
+- **Dynamic relations**: Handle relation names from variables
+- **Transaction blocks**: Warn about queries inside transactions that could be batched
 
 ## Guardrails
 - **Out of scope**: Raw SQL queries executed directly via `query()` or `raw()`
@@ -196,7 +199,15 @@ npm test
 npm run build
 ```
 
-## Limitations
-- Does not detect N+1 in raw SQL queries
-- Does not analyze runtime query execution
-- Limited to static code pattern detection
+## Output
+
+```json
+{
+  "file": "src/users.ts",
+  "line": 15,
+  "pattern": "N+1 query",
+  "framework": "Prisma (Node.js)",
+  "issue": "Query inside loop: await prisma.profile.findUnique()",
+  "fix": "Use include: { profile: true } in findMany()"
+}
+```
